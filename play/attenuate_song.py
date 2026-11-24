@@ -5,7 +5,7 @@ from scipy.interpolate import CubicSpline
 
 attenuations=np.loadtxt('attenuation.txt')
 
-rh=10
+rh=50 #relative humidity
 col=(rh//10)
 nu=attenuations[:,0]
 db=attenuations[:,col]
@@ -21,14 +21,17 @@ fname='magic_flute.aiff'  #this demonstrates pretty well
 song,fs=read_song(fname)
 
 
-
 songft=np.fft.rfft(song,axis=0)
 tmax=song.shape[0]/fs
 dnu=1/tmax
 nuvec=np.arange(len(songft))*dnu
 spl=CubicSpline(nu*1000,db)
-mydb=spl(nuvec)
-dist=1.0 #in km
+
+#factor of 2 is since attenuation is power but
+#we want to apply attenuation to amplitude/pressure
+mydb=spl(nuvec)/2
+
+dist=0.7 #in km
 
 atten=10**(-dist*mydb/10)
 songft[:,0]=songft[:,0]*atten
