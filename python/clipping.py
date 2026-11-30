@@ -5,8 +5,8 @@ fs=44100
 tmax=10
 t=np.arange(fs*tmax)/fs
 
-nu0=220*4  #fundamental frequency we'll use
-a=2.7 #the amplitude of our sine waves.  Much less than one means no clipping
+nu0=220  #fundamental frequency we'll use
+a=1.5 #the amplitude of our sine waves.  Much less than one means no clipping
 y=a*np.cos(2*np.pi*nu0*t) #calculate our sine
 
 #add some extra frequencies in if you like

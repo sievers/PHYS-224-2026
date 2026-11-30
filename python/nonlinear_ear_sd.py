@@ -6,7 +6,7 @@ import sounddevice as sd
 
 fs=44100
 
-mylen=5
+mylen=7
 t=np.arange(mylen*fs)*1.0/fs
 nu=880 #central pitch
 nu2=nu*1.5  #pitch at end of frequency ramp.  can be either larger or less than nu.  rising works better for me
